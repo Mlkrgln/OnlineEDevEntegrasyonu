@@ -1,0 +1,22 @@
+<Configuration status="info">
+    <Appenders>
+        <File name="File" fileName="${sys:log.dir:-logs}/edevlet_app.log" append="true">
+            <PatternLayout>
+                <Pattern>%d{ISO8601} [%t] %-5p %c - %m%n</Pattern>
+            </PatternLayout>
+        </File>
+
+        <Console name="Console">
+            <PatternLayout>
+                <Pattern>%d{ISO8601} [%t] %-5p %c - %m%n</Pattern>
+            </PatternLayout>
+        </Console>
+    </Appenders>
+
+    <Loggers>
+        <Root level="info">
+            <AppenderRef ref="File"/>
+            <AppenderRef ref="Console"/>
+        </Root>
+    </Loggers>
+</Configuration>
